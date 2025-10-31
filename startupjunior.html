@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StartupJunior - Seu Primeiro Negócio</title>
+    <style>
+        /* Estilos Globais e Reset */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Alinha no topo */
+            min-height: 100vh;
+        }
+
+        /* Container Principal do Jogo */
+        #gameContainer {
+            width: 100%;
+            max-width: 500px; /* Mobile-first */
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header do Jogo */
+        .header {
+            background-color: #27AE60; /* Verde StartupJunior */
+            color: #fff;
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #F39C12; /* Dourado */
+        }
+        .header span {
+            display: block;
+            font-size: 0.8em;
+            font-weight: normal;
+        }
+
+        /* Conteúdo Principal das Abas */
+        .content-section {
+            flex-grow: 1; /* Ocupa espaço disponível */
+            padding: 20px;
+            overflow-y: auto; /* Para rolagem se o conteúdo for grande */
+            display: none; /* Esconde todas as seções por padrão */
+        }
+        .content-section.active {
+            display: block; /* Mostra a seção ativa */
+        }
+
+        /* Página Inicial */
+        #startScreen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            text-align: center;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        #startScreen h1 {
+            color: #27AE60;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        #startScreen p {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        #startScreen input[type="text"] {
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 300px;
+            font-size: 1em;
+        }
+        #startScreen button {
+            background-color: #F39C12; /* Dourado */
+            color: #fff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #startScreen button:hover {
+            background-color: #e08b0c;
+        }
+
+        /* Dashboard */
+        #dashboard h2, .content-section h2 {
+            color: #27AE60;
+            border-bottom: 2px solid #F39C12;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background-color: #e8f5e9; /* Verde claro */
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .stat-card .label {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .stat-card .value {
+            font-size: 1.3em;
+            color: #27AE60;
+        }
+        .stat-card.money .value { color: #F39C12; } /* Dourado para dinheiro */
+
+        #dashboard #avancarDiaBtn {
+            background-color: #27AE60;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+        #dashboard #avancarDiaBtn:hover {
+            background-color: #1a8f4c;
+        }
+
+        /* Produzir */
+        #produzir .slider-container {
+            margin-bottom: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        #produzir label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #555;
+        }
+        #produzir input[type="range"] {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 8px;
+            background: #ddd;
+            border-radius: 5px;
+            outline: none;
+            margin-top: 10px;
+        }
+        #produzir input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F39C12; /* Dourado */
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #produzir input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #F39C12;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        #produzir #custoProducao, #produzir #quantidadeProducao {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #27AE60;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Vender */
+        #vender .form-group {
+            margin-bottom: 15px;
+        }
+        #vender label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        #vender input[type="number"] {
+            width: calc(100% - 24px); /* Ajusta o padding */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        /* Finanças */
+        #financas table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 0.9em;
+        }
+        #financas th, #financas td {
+            border: 1px solid #ddd;
+            padding: 10px 8px;
+            text-align: left;
+        }
+        #financas th {
+            background-color: #27AE60;
+            color: #fff;
+        }
+        #financas tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        #financas .positive { color: #27AE60; font-weight: bold; } /* Verde para lucro */
+        #financas .negative { color: #e74c3c; font-weight: bold; } /* Vermelho para prejuízo */
+
+        /* Banco */
+        #banco .bank-info {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        #banco .bank-info p {
+            margin: 5px 0;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+        #banco .bank-info .value {
+            color: #F39C12;
+            font-size: 1.5em;
+        }
+
+        /* Botões Gerais */
+        .action-button {
+            background-color: #27AE60;
+            color: #fff;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s ease;
+        }
+        .action-button.yellow {
+            background-color: #F39C12;
+        }
+        .action-button:hover {
+            background-color: #1a8f4c;
+        }
+        .action-button.yellow:hover {
+            background-color: #e08b0c;
+        }
+
+        /* Mensagens de Feedback */
+        #feedbackMessage {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none; /* Escondido por padrão */
+        }
+        #feedbackMessage.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        #feedbackMessage.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Menu Inferior */
+        .bottom-nav {
+            background-color: #222;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            border-top: 3px solid #F39C12; /* Dourado */
+            position: sticky; /* Fixa o menu na parte inferior */
+            bottom: 0;
+            width: 100%;
+        }
+        .nav-button {
+            background: none;
+            border: none;
+            color: #ccc;
+            font-size: 0.75em;
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 5px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            flex: 1; /* Ocupa espaço igualmente */
+            transition: color 0.3s ease;
+        }
+        .nav-button:hover {
+            color: #fff;
+        }
+        .nav-button.active {
+            color: #F39C12; /* Dourado para aba ativa */
+            font-weight: bold;
+        }
+        .nav-button span {
+            font-size: 1.6em; /* Tamanho dos emojis */
+        }
+
+        /* Media Queries para Responsividade (Mobile-first já, este é apenas para garantir) */
+        @media (max-width: 500px) {
+            #gameContainer {
+                max-width: 100%; /* Ocupa toda a largura em telas pequenas */
+                min-height: 100vh;
+                height: 100vh; /* Garante altura total */
+            }
+            body {
+                align-items: stretch; /* Estica para preencher a tela */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <!-- Tela Inicial -->
+        <div id="startScreen" class="content-section active">
+            <h1>🚀 StartupJunior</h1>
+            <p>Seu Primeiro Negócio, Sua Primeira Vitória!</p>
+            <input type="text" id="playerNameInput" placeholder="Digite seu nome de jogador">
+            <button onclick="startGame()">Começar Jogo</button>
+        </div>
+
+        <!-- Header do Jogo (visível após começar) -->
+        <div class="header" id="gameHeader" style="display: none;">
+            <div>
+                Dia: <span id="displayDia">1</span>
+            </div>
+            <div>
+                <span id="displaySaldo">R$ 50,00</span>
+                <span>Saldo</span>
+            </div>
+            <div>
+                XP: <span id="displayXP">0</span>
+                <span>Nível: <span id="displayNivel">1</span></span>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="content-section">
+            <h2>📊 Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card money">
+                    <div class="label">Dinheiro na mão</div>
+                    <div class="value" id="dashboardSaldo">R$ 50,00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Estoque</div>
+                    <div class="value" id="dashboardEstoque">0 unidades</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">XP</div>
+                    <div class="value" id="dashboardXP">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Nível</div>
+                    <div class="value" id="dashboardNivel">1</div>
+                </div>
+            </div>
+            <button id="avancarDiaBtn" class="action-button" onclick="avancarDia()">Avançar Dia</button>
+        </div>
+
+        <!-- Produzir -->
+        <div id="produzir" class="content-section">
+            <h2>🏭 Produzir Limonadas</h2>
+            <div class="slider-container">
+                <label for="quantidadeProducaoSlider">Quantidade: <span id="quantidadeProducao">0</span> unidades</label>
+                <input type="range" id="quantidadeProducaoSlider" min="0" max="50" value="0" oninput="updateCustoProducao()">
+                <span id="custoProducao">Custo: R$ 0,00</span>
+            </div>
+            <button class="action-button" onclick="confirmarProducao()">Confirmar Produção</button>
+            <div id="feedbackProducao" class="feedback-message"></div>
+        </div>
+
+        <!-- Vender -->
+        <div id="vender" class="content-section">
+            <h2>🛒 Vender Limonadas</h2>
+            <div class="form-group">
+                <label for="quantidadeVendaInput">Quantidade para vender (Estoque: <span id="estoqueVenda">0</span>):</label>
+                <input type="number" id="quantidadeVendaInput" min="1" value="1">
+            </div>
+            <div class="form-group">
+                <label for="precoVendaInput">Preço por unidade (R$):</label>
+                <input type="number" id="precoVendaInput" min="0.10" step="0.10" value="3.00">
+            </div>
+            <button class="action-button yellow" onclick="confirmarVenda()">Vender</button>
+            <div id="feedbackVenda" class="feedback-message"></div>
+        </div>
+
+        <!-- Finanças -->
+        <div id="financas" class="content-section">
+            <h2>📈 Finanças</h2>
+            <table id="tabelaFinancas">
+                <thead>
+                    <tr>
+                        <th>Tipo</th>
+                        <th>Valor</th>
+                        <th>Lucro/Prejuízo</th>
+                        <th>Dia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Transações serão inseridas aqui via JS -->
+                </tbody>
+            </table>
+            <div id="feedbackFinancas" class="feedback-message"></div>
+        </div>
+
+        <!-- Banco -->
+        <div id="banco" class="content-section">
+            <h2>🏦 Banco</h2>
+            <div class="bank-info">
+                <p>Seu dinheiro na poupança:</p>
+                <p class="value" id="saldoBancoDisplay">R$ 0,00</p>
+                <p>Rendimentos anuais: 5%</p>
+            </div>
+            <div class="form-group">
+                <label for="valorDepositoInput">Valor para depositar (Dinheiro na mão: <span id="saldoAtualBanco">R$ 50,00</span>):</label>
+                <input type="number" id="valorDepositoInput" min="1" value="10">
+            </div>
+            <button class="action-button" onclick="depositarBanco()">Depositar</button>
+            <div id="feedbackBanco" class="feedback-message"></div>
+        </div>
+
+        <!-- Menu de Navegação Inferior -->
+        <nav class="bottom-nav" id="gameNav" style="display: none;">
+            <button class="nav-button active" data-target="dashboard" onclick="showSection('dashboard', this)">
+                <span>🏠</span> Dashboard
+            </button>
+            <button class="nav-button" data-target="produzir" onclick="showSection('produzir', this)">
+                <span>🏭</span> Produzir
+            </button>
+            <button class="nav-button" data-target="vender" onclick="showSection('vender', this)">
+                <span>🛒</span> Vender
+            </button>
+            <button class="nav-button" data-target="financas" onclick="showSection('financas', this)">
+                <span>📈</span> Finanças
+            </button>
+            <button class="nav-button" data-target="banco" onclick="showSection('banco', this)">
+                <span>🏦</span> Banco
+            </button>
+        </nav>
+    </div>
+
+    <script>
+        let gameData = {
+            playerName: "Jogador",
+            saldo: 50,
+            estoque: 0,
+            xp: 0,
+            nivel: 1,
+            dia: 1,
+            saldoBanco: 0,
+            transactions: [], // { type, amount, profitLoss, date, description }
+            producaoDiaria: 0, // Pode ser usado para limitar ou dar bônus diário
+            nivelUpXP: 100, // XP necessário para o próximo nível
+        };
+
+        const SALDO_INICIAL = 50;
+        const CUSTO_LIMONADA = 2;
+        const JUROS_ANUAL_BANCO = 0.05; // 5%
+
+        // Elementos da UI
+        const startScreen = document.getElementById('startScreen');
+        const gameHeader = document.getElementById('gameHeader');
+        const gameNav = document.getElementById('gameNav');
+        const playerNameInput = document.getElementById('playerNameInput');
+        const displayDia = document.getElementById('displayDia');
+        const displaySaldo = document.getElementById('displaySaldo');
+        const displayXP = document.getElementById('displayXP');
+        const displayNivel = document.getElementById('displayNivel');
+
+        // Dashboard
+        const dashboardSaldo = document.getElementById('dashboardSaldo');
+        const dashboardEstoque = document.getElementById('dashboardEstoque');
+        const dashboardXP = document.getElementById('dashboardXP');
+        const dashboardNivel = document.getElementById('dashboardNivel');
+
+        // Produzir
+        const quantidadeProducaoSlider = document.getElementById('quantidadeProducaoSlider');
+        const quantidadeProducaoSpan = document.getElementById('quantidadeProducao');
+        const custoProducaoSpan = document.getElementById('custoProducao');
+        const feedbackProducao = document.getElementById('feedbackProducao');
+
+        // Vender
+        const estoqueVendaSpan = document.getElementById('estoqueVenda');
+        const quantidadeVendaInput = document.getElementById('quantidadeVendaInput');
+        const precoVendaInput = document.getElementById('precoVendaInput');
+        const feedbackVenda = document.getElementById('feedbackVenda');
+
+        // Finanças
+        const tabelaFinancasBody = document.querySelector('#tabelaFinancas tbody');
+        const feedbackFinancas = document.getElementById('feedbackFinancas');
+
+        // Banco
+        const saldoBancoDisplay = document.getElementById('saldoBancoDisplay');
+        const saldoAtualBancoSpan = document.getElementById('saldoAtualBanco');
+        const valorDepositoInput = document.getElementById('valorDepositoInput');
+        const feedbackBanco = document.getElementById('feedbackBanco');
+
+        // Funções de Utilidade
+        function formatCurrency(value) {
+            return `R$ ${value.toFixed(2).replace('.', ',')}`;
+        }
+
+        function showFeedback(element, message, type) {
+            element.textContent = message;
+            element.className = `feedback-message ${type}`;
+            element.style.display = 'block';
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
+        }
+
+        function addXP(amount) {
+            gameData.xp += amount;
+            while (gameData.xp >= gameData.nivelUpXP) {
+                gameData.xp -= gameData.nivelUpXP;
+                gameData.nivel++;
+                gameData.nivelUpXP = Math.floor(gameData.nivelUpXP * 1.5); // Aumenta XP necessário para o próximo nível
+            }
+            updateUI();
+        }
+
+        function addTransaction(type, amount, profitLoss = 0, description = '') {
+            gameData.transactions.push({
+                type: type,
+                amount: amount,
+                profitLoss: profitLoss,
+                date: `Dia ${gameData.dia}`,
+                description: description,
+            });
+            saveGame();
+        }
+
+        // Funções de Carregamento/Salvamento do Jogo
+        function loadGame() {
+            const savedGame = localStorage.getItem('startupJuniorGame');
+            if (savedGame) {
+                gameData = JSON.parse(savedGame);
+            } else {
+                // Primeira transação - Saldo inicial
+                addTransaction('Inicial', SALDO_INICIAL, SALDO_INICIAL, 'Dinheiro inicial');
+            }
+            updateUI();
+        }
+
+        function saveGame() {
+            localStorage.setItem('startupJuniorGame', JSON.stringify(gameData));
+        }
+
+        // Funções de Atualização da UI
+        function updateUI() {
+            displayDia.textContent = gameData.dia;
+            displaySaldo.textContent = formatCurrency(gameData.saldo);
+            displayXP.textContent = gameData.xp;
+            displayNivel.textContent = gameData.nivel;
+
+            // Dashboard
+            dashboardSaldo.textContent = formatCurrency(gameData.saldo);
+            dashboardEstoque.textContent = `${gameData.estoque} unidades`;
+            dashboardXP.textContent = gameData.xp;
+            dashboardNivel.textContent = gameData.nivel;
+
+            // Produzir
+            updateCustoProducao(); // Garante que o custo esteja atualizado ao mudar de aba
+
+            // Vender
+            estoqueVendaSpan.textContent = gameData.estoque;
+
+            // Finanças
+            renderFinancas();
+
+            // Banco
+            saldoBancoDisplay.textContent = formatCurrency(gameData.saldoBanco);
+            saldoAtualBancoSpan.textContent = formatCurrency(gameData.saldo); // Saldo na mão
+        }
+
+        function renderFinancas() {
+            tabelaFinancasBody.innerHTML = ''; // Limpa a tabela
+            gameData.transactions.forEach(t => {
+                const row = tabelaFinancasBody.insertRow();
+                const profitLossClass = t.profitLoss >= 0 ? 'positive' : 'negative';
+                row.innerHTML = `
+                    <td>${t.type}</td>
+                    <td>${formatCurrency(t.amount)}</td>
+                    <td class="${profitLossClass}">${formatCurrency(t.profitLoss)}</td>
+                    <td>${t.date}</td>
+                `;
+            });
+        }
+
+        // Funções do Jogo
+        function startGame() {
+            const playerName = playerNameInput.value.trim();
+            if (playerName) {
+                gameData.playerName = playerName;
+                startScreen.style.display = 'none';
+                gameHeader.style.display = 'flex';
+                gameNav.style.display = 'flex';
+                showSection('dashboard', document.querySelector('.nav-button[data-target="dashboard"]'));
+                saveGame();
+                updateUI();
+            } else {
+                alert('Por favor, digite seu nome para começar!');
+            }
+        }
+
+        function showSection(sectionId, button) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            button.classList.add('active');
+        }
+
+        function updateCustoProducao() {
+            const quantidade = parseInt(quantidadeProducaoSlider.value);
+            const custoTotal = quantidade * CUSTO_LIMONADA;
+            quantidadeProducaoSpan.textContent = quantidade;
+            custoProducaoSpan.textContent = `Custo: ${formatCurrency(custoTotal)}`;
+        }
+
+        function confirmarProducao() {
+            const quantidade = parseInt(quantidadeProducaoSlider.value);
+            const custoTotal = quantidade * CUSTO_LIMONADA;
+
+            if (quantidade === 0) {
+                showFeedback(feedbackProducao, '⚠️ Selecione uma quantidade para produzir.', 'error');
+                return;
+            }
+
+            if (gameData.saldo >= custoTotal) {
+                gameData.saldo -= custoTotal;
+                gameData.estoque += quantidade;
+                addXP(quantidade * 1); // 1 XP por unidade produzida
+                addTransaction('Produção', -custoTotal, -custoTotal, `${quantidade} limonadas`);
+                showFeedback(feedbackProducao, `✅ Você produziu ${quantidade} limonadas!`, 'success');
+                quantidadeProducaoSlider.value = 0; // Reseta slider
+                updateUI();
+            } else {
+                showFeedback(feedbackProducao, `❌ Saldo insuficiente! Você precisa de ${formatCurrency(custoTotal)}.`, 'error');
+            }
+        }
+
+        function confirmarVenda() {
+            const quantidadeVenda = parseInt(quantidadeVendaInput.value);
+            const precoVenda = parseFloat(precoVendaInput.value);
+
+                showFeedback(feedbackVenda, '⚠️ Quantidade inválida para venda.', 'error');
+                return;
+            }
+                showFeedback(feedbackVenda, '⚠️ Preço inválido para venda.', 'error');
+                return;
+            }
+
+            if (gameData.estoque >= quantidadeVenda) {
+                const receita = quantidadeVenda * precoVenda;
+                const custo = quantidadeVenda * CUSTO_LIMONADA;
+                const lucroPrejuizo = receita - custo;
+
+                gameData.saldo += receita;
+                gameData.estoque -= quantidadeVenda;
+                addXP(quantidadeVenda * (lucroPrejuizo > 0 ? 2 : 1)); // Mais XP se houver lucro
+
+                let feedbackMsg = `✅ Você vendeu ${quantidadeVenda} limonadas por ${formatCurrency(receita)}.`;
+                if (lucroPrejuizo > 0) {
+                    feedbackMsg += ` Lucro de ${formatCurrency(lucroPrejuizo)}! 🤑`;
+                } else if (lucroPrejuizo < 0) {
+                    feedbackMsg += ` Prejuízo de ${formatCurrency(Math.abs(lucroPrejuizo))}! 😔`;
+                } else {
+                    feedbackMsg += ` Sem lucro ou prejuízo.`;
+                }
+
+                addTransaction('Venda', receita, lucroPrejuizo, `${quantidadeVenda} limonadas`);
+                showFeedback(feedbackVenda, feedbackMsg, lucroPrejuizo >= 0 ? 'success' : 'error');
+                
+                quantidadeVendaInput.value = 1; // Reseta input
+                precoVendaInput.value = 3.00; // Reseta input
+                updateUI();
+            } else {
+                showFeedback(feedbackVenda, `❌ Estoque insuficiente! Você tem ${gameData.estoque} unidades.`, 'error');
+            }
+        }
+
+        function depositarBanco() {
+            const valorDeposito = parseFloat(valorDepositoInput.value);
+
+                showFeedback(feedbackBanco, '⚠️ Valor de depósito inválido.', 'error');
+                return;
+            }
+
+            if (gameData.saldo >= valorDeposito) {
+                gameData.saldo -= valorDeposito;
+                gameData.saldoBanco += valorDeposito;
+                addXP(valorDeposito * 0.1); // 0.1 XP por R$ depositado
+                addTransaction('Depósito Banco', -valorDeposito, -valorDeposito, `Depósito de ${formatCurrency(valorDeposito)}`);
+                showFeedback(feedbackBanco, `✅ ${formatCurrency(valorDeposito)} depositado no banco!`, 'success');
+                valorDepositoInput.value = 10; // Reseta input
+                updateUI();
+            } else {
+                showFeedback(feedbackBanco, `❌ Saldo na mão insuficiente! Você precisa de ${formatCurrency(valorDeposito)}.`, 'error');
+            }
+        }
+
+        function avancarDia() {
+            gameData.dia++;
+            
+            // Juros do banco
+            const jurosDiario = (gameData.saldoBanco * (JUROS_ANUAL_BANCO / 365));
+            if (jurosDiario > 0) {
+                 gameData.saldoBanco += jurosDiario;
+                 addTransaction('Juros Banco', jurosDiario, jurosDiario, `Juros diários na poupança`);
+            }
+           
+            addXP(10); // XP por avançar o dia
+            saveGame();
+            updateUI();
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            loadGame();
+            if (gameData.playerName !== "Jogador") { // Se já tem nome, pula a tela inicial
+                startScreen.style.display = 'none';
+                gameHeader.style.display = 'flex';
+                gameNav.style.display = 'flex';
+                showSection('dashboard', document.querySelector('.nav-button[data-target="dashboard"]'));
+            }
+            updateUI();
+        });
+
+        // Event listener para o slider de produção
+        quantidadeProducaoSlider.addEventListener('input', updateCustoProducao);
+
+    </script>
+</body>
+</html>
