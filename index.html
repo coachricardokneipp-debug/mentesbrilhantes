@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Doces da Vovó - Sabor caseiro e tradição em Sapucaia/RJ. Bolos, doces e salgados feitos com carinho. Peça já via WhatsApp!">
+    <meta name="keywords" content="confeitaria, doces caseiros, bolos, brigadeiro, coxinha, Sapucaia, RJ, comida artesanal, Doces da Vovó">
+    <meta name="author" content="Doces da Vovó">
+    <title>Doces da Vovó - Sabor Caseiro em Sapucaia/RJ</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --color-golden: #D4AF37;
+            --color-chocolate: #6B4423;
+            --color-creme: #F5F1E8;
+            --color-soft-pink: #E8D7D0;
+            --color-whatsapp: #25D366;
+            --color-dark-overlay: rgba(0, 0, 0, 0.5);
+            --color-light-text: #FFFFFF;
+            --color-dark-text: #333333;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--color-dark-text);
+            background-color: var(--color-creme);
+            line-height: 1.6;
+        }
+
+        /* Tipografia */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.8rem; }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Contêiner Geral */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Botões CTA */
+        .btn {
+            display: inline-block;
+            background-color: var(--color-golden);
+            color: var(--color-light-text);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #C29B27; /* Dourado um pouco mais escuro */
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: var(--color-whatsapp);
+            color: var(--color-light-text);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20BA5C; /* Verde WhatsApp um pouco mais escuro */
+        }
+
+        /* Header Sticky */
+        .header {
+            background-color: var(--color-chocolate);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-light-text);
+            font-size: 2rem;
+            text-decoration: none;
+            white-space: nowrap; /* Impede que o logo quebre em várias linhas */
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--color-light-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-golden);
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--color-light-text);
+            cursor: pointer;
+        }
+
+        /* Banner Responsivo */
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 60vh; /* Altura responsiva para desktop */
+            background-image: url('banner.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 66px; /* Altura do header */
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-dark-overlay); /* Overlay escuro */
+            opacity: 0.6; /* Transparência do overlay */
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 10;
+            color: var(--color-light-text);
+            max-width: 800px;
+            padding: 1rem;
+        }
+
+        .banner-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-light-text);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--color-soft-pink);
+        }
+
+        /* Seção Sobre/Hero */
+        #sobre h2 {
+            font-size: 2.5rem;
+            color: var(--color-chocolate);
+        }
+
+        #sobre p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: var(--color-dark-text);
+        }
+
+        /* Seção Produtos */
+        #produtos .subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--color-dark-text);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--color-light-text);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-card-content {
+            padding: 1.5rem;
+            flex-grow: 1; /* Permite que o conteúdo se expanda */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Empurra o botão para baixo */
+        }
+
+        .product-card-content h3 {
+            font-family: 'Nunito', sans-serif;
+            color: var(--color-chocolate);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .product-card-content p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-card .btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Seção Contato */
+        #contato p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+            color: var(--color-dark-text);
+        }
+
+        #contato .btn {
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--color-chocolate);
+            color: var(--color-light-text);
+            padding: 3rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 1.5rem;
+        }
+
+        .footer-section {
+            flex: 1 1 250px; /* Flexível para responsividade */
+            max-width: 300px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: var(--color-golden);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--color-soft-pink);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-golden);
+        }
+
+        .social-icons a {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--color-light-text);
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--color-golden);
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            text-align: center;
+            width: 100%;
+            color: var(--color-soft-pink);
+        }
+
+
+        /* Botão Flutuante WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--color-whatsapp);
+            color: var(--color-light-text);
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Media Queries para Responsividade */
+
+        /* Tablets */
+        @media (max-width: 992px) {
+            .header .container {
+                flex-wrap: wrap;
+            }
+            .nav-menu {
+                display: none; /* Esconde menu padrão */
+                flex-direction: column;
+                width: 100%;
+                background-color: var(--color-chocolate);
+                position: absolute;
+                top: 66px; /* Abaixo do header */
+                left: 0;
+                padding: 1rem 0;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            }
+            .nav-menu.active {
+                display: flex; /* Mostra menu quando ativo */
+            }
+            .nav-menu li {
+                margin: 0.5rem 0;
+                text-align: center;
+            }
+            .hamburger {
+                display: block;
+            }
+
+            .banner {
+                height: 50vh; /* Altura para tablets */
+                margin-top: 66px; /* Ajusta a margem superior */
+                background-attachment: scroll; /* Desabilita parallax em tablets para performance */
+            }
+            .banner-content h1 {
+                font-size: 2.8rem;
+            }
+            #sobre h2, #produtos h2, #contato h2 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.5rem; }
+
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            .banner {
+                height: 40vh; /* Altura para mobiles */
+                background-attachment: scroll; /* Desabilita parallax em mobile para performance */
+            }
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+            .banner-content p {
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 3rem 0;
+            }
+
+            #sobre p, #contato p {
+                font-size: 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr; /* Uma coluna em mobile */
+            }
+
+            .product-card-content {
+                padding: 1rem;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+
+            .footer .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-section {
+                text-align: center;
+            }
+        }
+
+        /* Pequenas telas */
+        @media (max-width: 480px) {
+            .header {
+                padding: 0.8rem 0;
+            }
+            .logo {
+                font-size: 1.5rem;
+            }
+            .hamburger {
+                font-size: 1.5rem;
+            }
+            .banner {
+                height: 35vh;
+            }
+            .banner-content h1 {
+                font-size: 1.8rem;
+            }
+            .banner-content p {
+                font-size: 0.8rem;
+            }
+            .btn {
+                padding: 0.7rem 1.2rem;
+                font-size: 0.9rem;
+            }
+            .product-card img {
+                height: 200px;
+            }
+            .product-card-content h3 {
+                font-size: 1.2rem;
+            }
+            .product-card-content p {
+                font-size: 0.85rem;
+            }
+            .whatsapp-float {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">Doces da Vovó</a>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="banner">
+        <div class="banner-content">
+            <h1>Doces da Vovó</h1>
+            <p>O sabor caseiro da tradição em cada pedaço. Peça já e transforme seu dia!</p>
+        </div>
+    </div>
+
+    <main>
+        <section id="sobre" class="container">
+            <h2>Doces da Vovó</h2>
+            <p>Em Sapucaia/RJ, Doces da Vovó traz a você o sabor caseiro da tradição em cada pedaço. Delicie-se com o carinho que só a vovó sabe fazer. Peça já e transforme seu dia com nossas gostosuras!</p>
+            <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Gostaria%20de%20saber%20mais%20sobre%20seus%20produtos." class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Peça Agora!
+            </a>
+        </section>
+
+        <section id="produtos">
+            <div class="container">
+                <h2>Cardápio Especial da Vovó de Sapucaia/RJ! 👵❤️</h2>
+                <p class="subtitle">Descubra os sabores que encantam famílias e a galera em Sapucaia! Feitos com carinho de vó para adoçar o seu dia.</p>
+
+                <div class="product-grid">
+                    <div class="product-card">
+                        <img src="brigadeiro.png" alt="Bolo de Cenoura com Brigadeiro">
+                        <div class="product-card-content">
+                            <h3>🥕🍫 Bolo de Cenoura com Brigadeiro 🥕🍫</h3>
+                            <p>Prepare-se para se apaixonar! Nossa massinha de cenoura é tão fofinha e úmida que derrete na boca, coberta com uma camada generosa do nosso brigadeiro cremoso e super chocolatudo. É a combinação perfeita que lembra infância, feita com o carinho da Vovó aqui em Sapucaia/RJ, ideal para qualquer hora!</p>
+                            <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Gostaria%20de%20pedir%20o%20Bolo%20de%20Cenoura%20com%20Brigadeiro." class="btn btn-whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Pedir via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="bolo.png" alt="Bolo de Chocolate">
+                        <div class="product-card-content">
+                            <h3>🍫🍰 Bolo de Chocolate 🍫🍰</h3>
+                            <p>O clássico que todo mundo ama, mas com aquele toque mágico da Vovó! Nosso bolo de chocolate é pura explosão de sabor, com uma massa molhadinha e um recheio/cobertura de chocolate que é de comer rezando. É a pedida certa para quem não dispensa um bom chocolate, feito com amor aqui em Sapucaia/RJ!</p>
+                            <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Gostaria%20de%20pedir%20o%20Bolo%20de%20Chocolate." class="btn btn-whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Pedir via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="product-card">
+                        <img src="coxinha.png" alt="Coxinha de Frango">
+                        <div class="product-card-content">
+                            <h3>🍗🧡 Coxinha de Frango 🍗🧡</h3>
+                            <p>A rainha dos salgados, feita do jeito que a Vovó ensinou! Crocante por fora e recheada até a borda com um frango temperadinho e super suculento, nossa coxinha é irresistível. Perfeita para matar a fome a qualquer momento e compartilhar com a família ou a galera em Sapucaia/RJ!</p>
+                            <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Gostaria%20de%20pedir%20a%20Coxinha%20de%20Frango." class="btn btn-whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> Pedir via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="container">
+            <h2>Fale Conosco</h2>
+            <p>Quer levar o sabor caseiro da Vovó para sua casa ou festa? 👵💖 Nossa equipe em Sapucaia/RJ está pronta para te atender! Entre em contato via WhatsApp: 📞 24 98114-0670 Peça bolos personalizados, coxinhas e outras delícias do seu jeitinho! Mande uma mensagem agora e transforme seu dia com nossos doces e salgados! ✨</p>
+            <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Tenho%20algumas%20perguntas%20sobre%20seus%20produtos." class="btn btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Entrar em Contato Agora!
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-section">
+                <h3>Doces da Vovó</h3>
+                <p>O sabor da tradição em Sapucaia/RJ. Delícias feitas com carinho para adoçar seu dia.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Atendimento</h3>
+                <p>Segunda a Sábado: 09h - 18h</p>
+                <p>Domingo: Fechado</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p>WhatsApp: <a href="https://wa.me/5524981140670" target="_blank">(24) 98114-0670</a></p>
+                <p>Email: <a href="mailto:contato@docesdavovo.com.br">contato@docesdavovo.com.br</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Siga-nos</h3>
+                <div class="social-icons">
+                    <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Doces da Vovó. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <a href="https://wa.me/5524981140670?text=Olá,%20Doces%20da%20Vovó!%20Tenho%20algumas%20perguntas%20sobre%20seus%20produtos." class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Lógica do menu hamburger
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fechar menu ao clicar em um link (mobile)
+        document.querySelectorAll('#navMenu a').forEach(item => {
+            item.addEventListener('click', () => {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
